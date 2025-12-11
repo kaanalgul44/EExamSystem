@@ -1,0 +1,83 @@
+@{
+    var course = ViewBag.Course as EExamSystem.Models.Course;
+    var enrollments = ViewBag.Enrollments as List<EExamSystem.Models.Enrollment>;
+    var attendances = ViewBag.Attendances as List<EExamSystem.Models.Attendance>;
+}
+
+<h2>Attendance for: @course?.CourseName</h2>
+<a asp-action="Index">Back to Courses</a>
+
+<p style="margin-top: 15px; color: #555;">
+    <strong>Instructions:</strong> Enter the number of classes attended and total classes held for this course. 
+    Students with attendance ≥ 80% will pass.
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Attended / Total</th>
+            <th>Percentage</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var enrollment in enrollments ?? new List<EExamSystem.Models.Enrollment>()) {
+    var attendance = attendances?.FirstOrDefault(a => a.StudentId == enrollment.StudentId);
+    var attended = attendance?.AttendedClasses ?? 0;
+    var total = attendance?.TotalClasses ?? 0;
+    var percentage = total > 0 ? ((double)attended / total * 100) : 0;
+    var isPassed = total > 0 && percentage >= 80;
+
+        <tr>
+            <td>
+                @enrollment.Student?.Name @enrollment.Student?.Surname
+            </td>
+            <td>
+                <form asp-action="Save" method="post" style="display: flex; align-items: center; gap: 5px; margin: 0;">
+                    <input type="hidden" name="courseId" value="@course?.CourseId" />
+                    <input type="hidden" name="studentId" value="@enrollment.StudentId" />
+                    <input type="number" name="attendedClasses" value="@attended" min="0" style="width: 60px;" />
+                    <span>/</span>
+                    <input type="number" name="totalClasses" value="@total" min="0" style="width: 60px;" />
+                    <button type="submit" style="background-color: #3498db; color: white; border: none; padding: 5px 10px; cursor: pointer;">Save</button>
+                </form>
+            </td>
+            <td>
+                @if(attendance != null && total > 0)
+                {
+                    <span>@percentage.ToString("F1")%</span>
+                }
+                else
+                {
+                    <span style="color:gray;">N/A</span>
+                }
+            </td>
+            <td>
+                @if(attendance != null && total > 0)
+                {
+                    if(isPassed)
+                    {
+                        <span class="badge bg-success">Passed</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Failed</span>
+                    }
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Not Recorded</span>
+                }
+            </td>
+            <td>
+                @if(attendance != null)
+                {
+                    <small style="color: gray;">Updated: @attendance.Timestamp.ToString("g")</small>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

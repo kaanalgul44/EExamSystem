@@ -1,0 +1,84 @@
+# .NET Core
+bin/
+obj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.sln.ide/
+launchSettings.json
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.lock.json
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# User uploads (keep folder structure but ignore files)
+wwwroot/uploads/exams/*
+wwwroot/uploads/submissions/*
+!wwwroot/uploads/exams/.gitkeep
+!wwwroot/uploads/submissions/.gitkeep
+
+# Database
+*.mdf
+*.ldf
+*.ndf
+
+# Secrets
+appsettings.Development.json
+secrets.json
+
+# Logs
+*.log
+nlog-*.log
+
+# Test results
+TestResults/
+[Tt]est[Rr]esults/

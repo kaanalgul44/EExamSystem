@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<h1>Admin Panel</h1>
+
+<div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; min-width: 200px;">
+        <h3>👨‍🎓 Students</h3>
+        <p>Manage student registrations</p>
+        <a asp-action="Students" class="btn btn-primary">View Students</a>
+        <a asp-action="CreateStudent" class="btn btn-success">Add New Student</a>
+    </div>
+    
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; min-width: 200px;">
+        <h3>👨‍🏫 Teachers</h3>
+        <p>Manage teacher registrations</p>
+        <a asp-action="Teachers" class="btn btn-primary">View Teachers</a>
+        <a asp-action="CreateTeacher" class="btn btn-success">Add New Teacher</a>
+    </div>
+    
+    <div style="border: 2px solid #e74c3c; padding: 20px; border-radius: 8px; min-width: 200px; background-color: #fff5f5;">
+        <h3>📝 Teacher Appeals</h3>
+        <p>Pending teacher applications</p>
+        <a asp-action="TeacherAppeals" class="btn btn-warning">Review Applications</a>
+    </div>
+</div>

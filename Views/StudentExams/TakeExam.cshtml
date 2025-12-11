@@ -1,0 +1,86 @@
+@model EExamSystem.Models.Exam
+
+@{
+    ViewData["Title"] = "Take Exam";
+    var grade = ViewBag.ExistingGrade as EExamSystem.Models.Grade;
+    var isDeadlinePassed = Model.Deadline.HasValue && DateTime.Now > Model.Deadline.Value;
+}
+
+<h2>Take Exam: @Model.ExamName</h2>
+<p><strong>Course:</strong> @Model.Course?.CourseName</p>
+<p><strong>Exam Date:</strong> @Model.ExamDate.ToString("g")</p>
+@if (Model.Deadline.HasValue)
+{
+    <p>
+        <strong>Submission Deadline:</strong> 
+        <span class="@(isDeadlinePassed ? "text-danger" : "text-success")">
+            @Model.Deadline.Value.ToString("dd MMM yyyy, HH:mm")
+            @if (isDeadlinePassed)
+            {
+                <span class="badge bg-danger">EXPIRED</span>
+            }
+        </span>
+    </p>
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">1. Download Exam Paper</div>
+    <div class="card-body">
+        @if (!string.IsNullOrEmpty(Model.ExamFilePath))
+        {
+            <a asp-action="DownloadExam" asp-route-id="@Model.ExamId" class="btn btn-info">Download Exam PDF</a>
+        }
+        else
+        {
+            <p class="text-warning">No exam file uploaded by teacher.</p>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">2. Submit Answers</div>
+    <div class="card-body">
+        @if (grade != null && !string.IsNullOrEmpty(grade.SubmissionFilePath))
+        {
+            <div class="alert alert-info">
+                ✅ You submitted a file on @grade.SubmissionDate?.ToString("dd MMM yyyy, HH:mm"). <br/>
+                File: @grade.SubmissionFilePath
+            </div>
+            @if (!isDeadlinePassed)
+            {
+                <p>Upload again to overwrite your submission.</p>
+            }
+        }
+
+        @if (isDeadlinePassed)
+        {
+            <div class="alert alert-danger">
+                ⏰ <strong>Submission deadline has passed.</strong> You can no longer submit for this exam.
+            </div>
+        }
+        else
+        {
+            <form asp-action="SubmitExam" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="examId" value="@Model.ExamId" />
+                <div class="form-group">
+                    <label>Upload Answer PDF</label>
+                    <input type="file" name="submissionFile" class="form-control" accept=".pdf" required />
+                </div>
+                <button type="submit" class="btn btn-success mt-2">Submit Answer</button>
+            </form>
+        }
+    </div>
+</div>
+
+<p class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Back to My Exams</a>
+</p>

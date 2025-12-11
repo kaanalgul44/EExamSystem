@@ -1,0 +1,52 @@
+@model IEnumerable<EExamSystem.Models.Announcement>
+
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<h1>📢 Announcements</h1>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Post New Announcement</a>
+    </p>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <p>No announcements yet.</p>
+    </div>
+}
+else
+{
+    <div style="margin-top: 20px;">
+        @foreach (var item in Model)
+        {
+            <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h3 style="color: #2c3e50; margin: 0;">@item.Title</h3>
+                        <p style="color: #7f8c8d; font-size: 0.85em; margin: 5px 0;">
+                            📅 @item.PostedDate.ToString("dd MMM yyyy, HH:mm") 
+                            @if (!string.IsNullOrEmpty(item.PostedBy))
+                            {
+                                <span>| 👤 @item.PostedBy</span>
+                            }
+                        </p>
+                    </div>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+                    {
+                        <form asp-action="Delete" asp-route-id="@item.AnnouncementId" method="post" 
+                              onsubmit="return confirm('Are you sure you want to delete this announcement?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    }
+                </div>
+                <hr style="margin: 15px 0; border-color: #eee;" />
+                <p style="white-space: pre-wrap;">@item.Content</p>
+            </div>
+        }
+    </div>
+}

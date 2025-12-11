@@ -1,0 +1,56 @@
+@{
+    var exam = ViewBag.Exam as EExamSystem.Models.Exam;
+    var enrollments = ViewBag.Enrollments as List<EExamSystem.Models.Enrollment>;
+    var grades = ViewBag.Grades as List<EExamSystem.Models.Grade>;
+}
+
+<h2>Grading Exam: @exam.Course.CourseName (@exam.ExamDate.ToShortDateString())</h2>
+<a asp-action="Index">Back to Exams</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Submission</th>
+            <th>Current Grade</th>
+            <th>Assign Grade</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var enrollment in enrollments) {
+    var existingGrade = grades.FirstOrDefault(g => g.StudentId == enrollment.StudentId);
+    // If existingGrade is null or score is null, we show empty in input, else value
+    var scoreValue = existingGrade?.Score?.ToString("F2") ?? ""; 
+
+        <tr>
+            <td>
+                @enrollment.Student.Name @enrollment.Student.Surname
+            </td>
+            <td>
+                @if(existingGrade != null && !string.IsNullOrEmpty(existingGrade.SubmissionFilePath))
+                {
+                    <div>
+                        <a asp-action="DownloadSubmission" asp-route-fileName="@existingGrade.SubmissionFilePath" target="_blank">Download Answer</a>
+                        <br/><small>@existingGrade.SubmissionDate?.ToString("g")</small>
+                    </div>
+                }
+                else
+                {
+                    <span style="color:gray;">No Submission</span>
+                }
+            </td>
+            <td>
+                @if(existingGrade != null && existingGrade.Score.HasValue) { <span>@existingGrade.Score</span> } else { <span style="color:gray;">Not Graded</span> }
+            </td>
+            <td>
+                <form asp-action="Assign" method="post" style="flex-direction: row; gap: 10px; align-items: center; margin-top: 0;">
+                    <input type="hidden" name="examId" value="@exam.ExamId" />
+                    <input type="hidden" name="studentId" value="@enrollment.StudentId" />
+                    <input type="number" name="score" value="@scoreValue" step="0.01" style="width: 80px;" placeholder="Score" />
+                    <button type="submit" style="padding: 5px 10px; background-color: #27ae60; color: white; border: none; cursor: pointer;">Save</button>
+                </form>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

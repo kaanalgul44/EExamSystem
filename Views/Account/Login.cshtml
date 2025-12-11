@@ -1,0 +1,24 @@
+@model EExamSystem.ViewModels.LoginViewModel
+
+<h2>Login</h2>
+
+<form method="post">
+    <label asp-for="Email"></label>
+    <input asp-for="Email" />
+    <span asp-validation-for="Email" style="color: red;"></span>
+
+    <label asp-for="Password"></label>
+    <input asp-for="Password" />
+    <span asp-validation-for="Password" style="color: red;"></span>
+
+    <div style="display: flex; flex-direction: row; gap: 10px; align-items: center; margin-bottom: 10px;">
+        <input asp-for="RememberMe" style="width: auto;" /> 
+        <label asp-for="RememberMe" style="margin: 0;"></label>
+    </div>
+
+    <button type="submit">Login</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

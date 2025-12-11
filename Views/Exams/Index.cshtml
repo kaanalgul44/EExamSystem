@@ -1,0 +1,56 @@
+@model IEnumerable<EExamSystem.Models.Exam>
+
+@{
+    ViewData["Title"] = "Exams";
+}
+
+<h1>Exams</h1>
+
+@if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Create New Exam</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Exam Name
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ExamDate)
+            </th>
+            <th>
+                Course
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExamName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExamDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Course.CourseName)
+            </td>
+            <td>
+                @if (User.IsInRole("Teacher") || User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.ExamId">Edit</a> 
+                    <text>|</text>
+                    <a asp-action="Details" asp-route-id="@item.ExamId">Details</a> 
+                    <text>|</text>
+                    <a asp-controller="Grades" asp-action="GradeExam" asp-route-id="@item.ExamId">Grade</a>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

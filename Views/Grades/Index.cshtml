@@ -1,0 +1,28 @@
+@model IEnumerable<EExamSystem.Models.Exam>
+
+<h2>Select Exam to Grade</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @item.ExamDate.ToShortDateString()
+            </td>
+            <td>
+                @item.Course.CourseName
+            </td>
+            <td>
+                <a asp-action="GradeExam" asp-route-id="@item.ExamId" style="padding:5px 10px; background-color: #3498db; color: white; text-decoration: none; border-radius: 3px;">Grade Students</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

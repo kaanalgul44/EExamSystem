@@ -1,0 +1,56 @@
+@model IEnumerable<EExamSystem.Models.Attendance>
+
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<h1>My Attendance</h1>
+
+<p style="color: #555;">
+    <strong>Note:</strong> You need at least 80% attendance to pass each course.
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <p>No attendance records found.</p>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Attended / Total</th>
+                <th>Percentage</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var percentage = item.AttendancePercentage;
+                <tr>
+                    <td>@item.Course?.CourseName</td>
+                    <td>@item.AttendedClasses / @item.TotalClasses</td>
+                    <td>@percentage.ToString("F1")%</td>
+                    <td>
+                        @if (item.IsPassed)
+                        {
+                            <span class="badge bg-success">Passed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Failed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<p>
+    <a asp-controller="Enrollments" asp-action="Index" class="btn btn-secondary">Back to My Courses</a>
+</p>

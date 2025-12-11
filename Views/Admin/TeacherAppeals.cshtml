@@ -1,0 +1,59 @@
+@model IEnumerable<EExamSystem.Models.Teacher>
+
+@{
+    ViewData["Title"] = "Teacher Appeals";
+}
+
+<h1>Teacher Appeals</h1>
+
+<p style="color: #555;">
+    These teachers have registered and are waiting for approval. Approve to activate their account or reject to delete their application.
+</p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary">Back to Admin Panel</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        <p>No pending teacher applications.</p>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Surname</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Surname</td>
+                    <td>@item.Department?.DepartmentName</td>
+                    <td>
+                        <form asp-action="ApproveTeacher" asp-route-id="@item.TeacherId" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+                        <form asp-action="RejectTeacher" asp-route-id="@item.TeacherId" method="post" style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to reject this application? This will delete the teacher account.');">
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

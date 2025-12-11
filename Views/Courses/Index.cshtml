@@ -1,0 +1,48 @@
+@model IEnumerable<EExamSystem.Models.Course>
+
+<h2>Courses Management</h2>
+
+<p>
+    <a asp-action="Create" style="background-color: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">Create New Course</a>
+</p>
+
+<form asp-action="Index" method="get" style="margin-top: 20px; flex-direction: row; align-items: center;">
+    <div>
+        <label>Find by Name/Dept/Teacher: </label>
+        <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" style="width: 300px;" />
+        <input type="submit" value="Search" style="background-color: #2c3e50; color: white; border: none; padding: 10px 20px; cursor: pointer;" /> |
+        <a asp-action="Index">Back to Full List</a>
+    </div>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Course Name</th>
+            <th>Department</th>
+            <th>Teacher</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CourseName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department.DepartmentName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Teacher.Name) @Html.DisplayFor(modelItem => item.Teacher.Surname)
+            </td>
+            <td>
+                <a asp-action="EnrolledStudents" asp-route-id="@item.CourseId" style="color: #8e44ad; text-decoration: none; margin-right: 10px;">Students</a>
+                <a asp-action="Edit" asp-route-id="@item.CourseId" style="color: #3498db; text-decoration: none; margin-right: 10px;">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.CourseId" style="color: #2ecc71; text-decoration: none; margin-right: 10px;">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.CourseId" style="color: #e74c3c; text-decoration: none;">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

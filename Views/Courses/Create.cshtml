@@ -1,0 +1,32 @@
+@model EExamSystem.Models.Course
+
+<h2>Create Course</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="ModelOnly" style="color:red"></div>
+    
+    <label asp-for="CourseName"></label>
+    <input asp-for="CourseName" />
+    <span asp-validation-for="CourseName" style="color:red"></span>
+
+    <label asp-for="DepartmentId">Department</label>
+    <select asp-for="DepartmentId" asp-items="ViewBag.DepartmentId">
+         <option value="">-- Select Department --</option>
+    </select>
+    <span asp-validation-for="DepartmentId" style="color:red"></span>
+
+    <label asp-for="TeacherId">Teacher</label>
+    <select asp-for="TeacherId" asp-items="ViewBag.TeacherId">
+         <option value="">-- Select Teacher --</option>
+    </select>
+    <span asp-validation-for="TeacherId" style="color:red"></span>
+
+    <div style="margin-top:20px;">
+        <input type="submit" value="Create" style="background-color: #3498db; color: white; padding: 10px 20px; border: none; cursor: pointer;" />
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

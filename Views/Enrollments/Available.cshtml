@@ -1,0 +1,43 @@
+@model IEnumerable<EExamSystem.Models.Course>
+
+<h2>Available Courses for Enrollment</h2>
+
+<form asp-action="Available" method="get" style="flex-direction:row; align-items:center; margin-bottom: 20px;">
+    <div>
+        <label>Find by Name or Department: </label>
+        <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" />
+        <input type="submit" value="Search" style="background-color: #3498db; color: white; border: none; padding: 10px 20px; cursor: pointer;" /> |
+        <a asp-action="Available">Back to Full List</a>
+    </div>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>Course Name</th>
+            <th>Department</th>
+            <th>Teacher</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.CourseName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department.DepartmentName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Teacher.Name) @Html.DisplayFor(modelItem => item.Teacher.Surname)
+            </td>
+            <td>
+                <form asp-action="Enroll" asp-route-id="@item.CourseId" method="post">
+                    <button type="submit" style="background-color: #27ae60; color: white; padding: 5px 10px; border: none; cursor: pointer; border-radius: 3px;">Enroll</button>
+                </form>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

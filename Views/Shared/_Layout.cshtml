@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - e-Exams Management System</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <h1>e-Exams Management System</h1>
+        <nav>
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="Privacy">About Us</a>
+            
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Index">Admin Panel</a>
+            }
+            @if (User.IsInRole("Admin") || User.IsInRole("Teacher"))
+            {
+                <a asp-controller="Courses" asp-action="Index">Courses</a>
+            }
+            @if (User.IsInRole("Teacher"))
+            {
+                <a asp-controller="Exams" asp-action="Index">My Exams</a>
+                <a asp-controller="Grades" asp-action="Index">Grading</a>
+                <a asp-controller="Attendances" asp-action="Index">Attendance</a>
+            }
+            @if (User.IsInRole("Student"))
+            {
+                <a asp-controller="Enrollments" asp-action="Index">My Courses</a>
+                <a asp-controller="StudentExams" asp-action="Index">My Exams</a>
+                <a asp-controller="Grades" asp-action="MyGrades">My Grades</a>
+                <a asp-controller="Attendances" asp-action="MyAttendance">My Attendance</a>
+            }
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Announcements" asp-action="Index">Announcements</a>
+                <span>Hello @User.Identity.Name!</span>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                    <button type="submit" style="background:none; border:none; color:white; font-weight:bold; cursor:pointer; padding: 10px 20px;">Logout</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register">Register</a>
+                <a asp-controller="Account" asp-action="Login">Login</a>
+            }
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>&copy; 2025 e-Exams Management System</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
