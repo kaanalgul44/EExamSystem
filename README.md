@@ -154,9 +154,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📧 Contact
 
-Your Name - your.email@example.com
+Your Name - kaanalgul044@gmail.com
 
-Project Link: [https://github.com/YOUR_USERNAME/EExamSystem](https://github.com/YOUR_USERNAME/EExamSystem)
+Project Link: [https://github.com/kaanalgul44/EExamSystem](https://github.com/YOUR_USERNAME/EExamSystem)
 
 ---
 ⭐ Star this repository if you find it helpful!
